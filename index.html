@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍔 Lanchonete</h1>
+        <p>Sistema de gerenciamento de pedidos</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Cardápio</h2>
+            <div id="cardapio"></div>
+        </section>
+
+        <section class="card">
+            <h2>Novo Pedido</h2>
+
+            <label>Nome do cliente:</label>
+            <input type="text" id="cliente" placeholder="Digite o nome">
+
+            <label>Produto:</label>
+            <select id="produto"></select>
+
+            <label>Quantidade:</label>
+            <input type="number" id="quantidade" min="1" value="1">
+
+            <label>Forma de pagamento:</label>
+            <select id="pagamento">
+                <option value="Pix">Pix</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão">Cartão</option>
+            </select>
+
+            <button onclick="criarPedido()">
+                Registrar Pedido
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Pedidos Registrados</h2>
+            <div id="pedidos"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #c75b12;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #e87522;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #c75b12;
+}
+
+.produto, .pedido {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f8f8f8;
+    border-radius: 6px;
+    border-left: 4px solid #e87522;
+}
+
+.status {
+
+const cardapio = [
+    { id: 1, nome: "Hambúrguer", preco: 15 },
+    { id: 2, nome: "X-Burguer", preco: 18 },
+    { id: 3, nome: "X-Bacon", preco: 22 },
+    { id: 4, nome: "Batata Frita", preco: 12 },
+    { id: 5, nome: "Refrigerante", preco: 6 },
+    { id: 6, nome: "Suco", preco: 7 }
+];
+
+let pedidos = [];
+let numeroPedido = 1;
+
+// Exibir cardápio
+function mostrarCardapio() {
+    const area = document.getElementById("cardapio");
+    const select = document.getElementById("produto");
+
+    cardapio.forEach(item => {
+        area.innerHTML += `
+            <div class="produto">
+                ${item.nome} - R$ ${item.preco.toFixed(2)}
+            </div>
+        `;
+
+        select.innerHTML += `
+            <option value="${item.id}">
+                ${item.nome} - R$ ${item.preco.toFixed(2)}
+            </option>
+        `;
+    });
+}
+
+// Registrar pedido
+function criarPedido() {
+    const cliente = document.getElementById("cliente").value;
+    const produtoId = Number(document.getElementById("produto").value);
+    const quantidade = Number(document.getElementById("quantidade").value);
+    const pagamento = document.getElementById("pagamento").value;
+
+    const produto = cardapio.find(item => item.id === produtoId);
+
+    if (!cliente.trim() || !produto || !Number.isInteger(quantidade) || quantidade <= 0) {
+        alert("Preencha os dados corretamente!");
+        return;
+    }
+
+    const total = produto.preco * quantidade;
+
+    const pedido = {
+        numero: numeroPedido++,
+        cliente,
+        produto: produto.nome,
+        quantidade,
+        total,
+        pagamento,
+        status: "Em preparo"
+    };
+
+    pedidos.push(pedido);
+
+    alert("Pedido registrado com sucesso!");
+
+    document.getElementById("cliente").value = "";
+    document.getElementById("quantidade").value = 1;
+
+    listarPedidos();
+}
+
+// Listar pedidos
+function listarPedidos() {
+    const area = document.getElementById("pedidos");
+
+    area.innerHTML = "";
+
+    pedidos.forEach(pedido => {
+        area.innerHTML += `
+            <div class="pedido">
+                <h3>Pedido #${pedido.numero}</h3>
+                <p>Cliente: ${pedido.cliente}</p>
+                <p>Produto: ${pedido.produto}</p>
+                <p>Quantidade: ${pedido.quantidade}</p>
+                <p>Pagamento: ${pedido.pagamento}</p>
+                <p>Total: R$ ${pedido.total.toFixed(2)}</p>
+                <p class="status">Status: ${pedido.status}</p>
+
+                <button onclick="atualizarStatus(${pedido.numero})">
+                    Marcar como pronto
+                </button>
+            </div>
+        `;
+    });
+}
+
+// Atualizar status
+function atualizarStatus(numero) {
+    const pedido = pedidos.find(item => item.numero === numero);
+
+    if (pedido) {
+        pedido.status = "Pronto";
+        listarPedidos();
+    }
+}
+
+// Inicializar sistema
+mostrarCardapio();
+
+    color: #c75b12;
+    font-weight: bold;
+}
