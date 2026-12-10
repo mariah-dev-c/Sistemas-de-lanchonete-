@@ -4,26 +4,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lanchonete</title>
+
+    <title>Lanchonete PRO</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>🍔 Minha Lanchonete</h1>
-        <p>Sistema de pedidos</p>
-    </header>
+<header>
+    <div class="logo">
+        <h1>🍔 LANCHONETE PRO</h1>
+        <p>Sistema de gerenciamento</p>
+    </div>
+</header>
 
-    <main>
-        <h2>Bem-vindo ao sistema!</h2>
-        <p>Seu sistema está sendo desenvolvido.</p>
+<nav>
+    <button onclick="mostrarAba('inicio')">Início</button>
+    <button onclick="mostrarAba('cardapio')">Cardápio</button>
+    <button onclick="mostrarAba('pedidos')">Pedidos</button>
+    <button onclick="mostrarAba('financeiro')">Financeiro</button>
+</nav>
 
-        <button onclick="mensagem()">
-            Testar sistema
+<main>
+
+    <!-- INÍCIO -->
+    <section id="inicio" class="aba ativa">
+
+        <h2>Painel administrativo</h2>
+
+        <div class="resumo">
+
+            <div class="caixa">
+                <h3>Pedidos</h3>
+                <p id="totalPedidos">0</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Vendas</h3>
+                <p id="totalVendas">R$ 0,00</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Em andamento</h3>
+                <p id="pedidosAndamento">0</p>
+            </div>
+
+        </div>
+
+        <h2>Fazer novo pedido</h2>
+
+        <label>Nome do cliente</label>
+        <input type="text" id="cliente"
+        placeholder="Nome do cliente">
+
+        <label>Forma de pagamento</label>
+
+        <select id="pagamento">
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão">Cartão</option>
+        </select>
+
+        <h2>Cardápio</h2>
+
+        <div id="produtos" class="produtos"></div>
+
+        <h2>Meu carrinho</h2>
+
+        <div id="carrinho"></div>
+
+        <h3 id="valorTotal">Total: R$ 0,00</h3>
+
+        <button class="finalizar"
+        onclick="finalizarPedido()">
+            FINALIZAR PEDIDO
         </button>
-    </main>
 
-    <script src="script.js"></script>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio" class="aba">
+
+        <h2>Nosso cardápio</h2>
+
+        <div id="listaCardapio"></div>
+
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="pedidos" class="aba">
+
+        <h2>Gerenciamento de pedidos</h2>
+
+        <div id="listaPedidos"></div>
+
+    </section>
+
+    <!-- FINANCEIRO -->
+    <section id="financeiro" class="aba">
+
+        <h2>Controle financeiro</h2>
+
+        <div class="caixa">
+            <h3>Faturamento total</h3>
+            <p id="faturamento">R$ 0,00</p>
+        </div>
+
+        <div class="caixa">
+            <h3>Pedidos registrados</h3>
+            <p id="quantidadeVendas">0</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>LANCHONETE PRO © 2026</p>
+    <p>Sistema de gerenciamento de pedidos</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
+
 
